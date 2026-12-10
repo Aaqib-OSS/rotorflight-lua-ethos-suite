@@ -1,0 +1,7 @@
+{
+  "id": "audio-events-wakeup-cost",
+  "name": "Audio wakeup heap and instruction cost",
+  "step": "Measure audio wakeup heap and per-tick instructions",
+  "script": "bin/perf/measure_audio_events.lua",
+  "rationale": "Issue #2610: measures parse and runtime heap using loadfile() for the checked-in audio_events.lua and load() for an in-memory prototype with only the eight redundant connected-state checks removed. It counts instructions from the task's own Lua functions for connected steady-state and disconnected steady-state wakeups, and attributes the disconnected path to ensureSettings() and rememberCurrent(). The prototype is never written to production source. The harness runs on Lua 5.4.6: it uses LUA_546 when supplied, otherwise builds the official 5.4.6 source before measuring. Results include the runtime version and compare both variants under identical Ethos stubs."
+}
